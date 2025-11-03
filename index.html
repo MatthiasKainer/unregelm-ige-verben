@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fußball-Verbtrainer</title>
+  <meta name="description" content="Übe unregelmäßige englische Verben mit einem kleinen Fußballspiel.">
+  <link rel="stylesheet" href="./styles.css" data-pfusch>
+</head>
+<body>
+  <verb-trainer>
+    <main class="trainer-shell">
+      <header class="trainer__top">
+        <h1 class="trainer__title">Fußball-Verbtrainer</h1>
+        <div class="trainer__modes">
+          <button type="button" class="trainer__mode" disabled>Tippen</button>
+          <button type="button" class="trainer__mode trainer__mode--active" disabled>Multiple Choice</button>
+          <button type="button" class="trainer__mode" disabled>Neustart</button>
+        </div>
+      </header>
+
+      <section class="trainer__pitch">
+        <div class="trainer__scoreboard">
+          <div class="trainer__stat">
+            <span class="trainer__stat-label">Runde</span>
+            <span class="trainer__stat-value">1</span>
+          </div>
+          <div class="trainer__stat">
+            <span class="trainer__stat-label">Tore</span>
+            <span class="trainer__stat-value">0</span>
+          </div>
+          <div class="trainer__stat">
+            <span class="trainer__stat-label">Leben</span>
+            <span class="trainer__stat-value">❤️❤️❤️</span>
+          </div>
+        </div>
+
+        <section class="trainer__prompt">
+          <span class="trainer__prompt-label">Deutsch:</span>
+          <span class="trainer__prompt-word">sein</span>
+          <span class="trainer__prompt-help">Finde Basisform, Simple Past und Partizip II.</span>
+        </section>
+
+        <form class="trainer__form trainer__form--grid" aria-label="Verbformen üben">
+          <div class="trainer__field">
+            <label class="trainer__label">
+              <span class="trainer__label-text">Infinitiv</span>
+              <input class="trainer__input" type="text" name="base" autocomplete="off" placeholder="z. B. go">
+            </label>
+          </div>
+          <div class="trainer__field">
+            <label class="trainer__label">
+              <span class="trainer__label-text">Simple Past</span>
+              <input class="trainer__input" type="text" name="past" autocomplete="off" placeholder="z. B. went">
+            </label>
+          </div>
+          <div class="trainer__field">
+            <label class="trainer__label">
+              <span class="trainer__label-text">Past Participle</span>
+              <input class="trainer__input" type="text" name="part" autocomplete="off" placeholder="z. B. gone">
+            </label>
+          </div>
+        </form>
+
+        <div class="trainer__mc">
+          <div class="trainer__note">
+            <strong>Multiple Choice</strong>
+            <span>Mit aktiviertem JavaScript erscheinen hier Auswahlmöglichkeiten.</span>
+          </div>
+        </div>
+
+        <div class="trainer__actions">
+          <button type="button" class="trainer__button trainer__button--primary">Schießen</button>
+          <button type="button" class="trainer__button">Tipp zeigen</button>
+          <button type="button" class="trainer__button">Eingaben löschen</button>
+        </div>
+
+        <div class="trainer__note">
+          <strong>Ohne JavaScript</strong>
+          <span>Nutze die Wortliste unten, um deine Antworten selbst zu prüfen.</span>
+        </div>
+
+        <p class="trainer__rules">
+          Regeln: 3 Leben. Korrekte Antwort = Tor. Ohne Tipp gibt es Serien-Bonus. Alle Eingaben sind case-insensitive.
+          Britische und amerikanische Varianten sind gültig.
+        </p>
+      </section>
+
+      <footer class="trainer__footer">
+        Wortliste aus deinem Arbeitsblatt übertragen. Für be, read, show, learn, smell, spell, get/get up sind Varianten erlaubt.
+      </footer>
+    </main>
+
+    <script type="application/json" data-verbs>
+      [
+        { "de": "sein", "base": ["be"], "past": ["was", "were"], "part": ["been"] },
+        { "de": "werden", "base": ["become"], "past": ["became"], "part": ["become"] },
+        { "de": "beginnen; anfangen", "base": ["begin"], "past": ["began"], "part": ["begun"] },
+        { "de": "bringen; mitbringen", "base": ["bring"], "past": ["brought"], "part": ["brought"] },
+        { "de": "bauen", "base": ["build"], "past": ["built"], "part": ["built"] },
+        { "de": "kaufen", "base": ["buy"], "past": ["bought"], "part": ["bought"] },
+        { "de": "auswählen; wählen", "base": ["choose"], "past": ["chose"], "part": ["chosen"] },
+        { "de": "kommen", "base": ["come"], "past": ["came"], "part": ["come"] },
+        { "de": "schneiden", "base": ["cut"], "past": ["cut"], "part": ["cut"] },
+        { "de": "machen; tun", "base": ["do"], "past": ["did"], "part": ["done"] },
+        { "de": "zeichnen", "base": ["draw"], "past": ["drew"], "part": ["drawn"] },
+        { "de": "trinken", "base": ["drink"], "past": ["drank"], "part": ["drunk"] },
+        { "de": "fahren", "base": ["drive"], "past": ["drove"], "part": ["driven"] },
+        { "de": "essen", "base": ["eat"], "past": ["ate"], "part": ["eaten"] },
+        { "de": "fallen", "base": ["fall"], "past": ["fell"], "part": ["fallen"] },
+        { "de": "füttern", "base": ["feed"], "past": ["fed"], "part": ["fed"] },
+        { "de": "(sich) fühlen", "base": ["feel"], "past": ["felt"], "part": ["felt"] },
+        { "de": "kämpfen; (sich) streiten", "base": ["fight"], "past": ["fought"], "part": ["fought"] },
+        { "de": "finden; herausfinden", "base": ["find"], "past": ["found"], "part": ["found"] },
+        { "de": "vergessen", "base": ["forget"], "past": ["forgot"], "part": ["forgotten", "forgot"] },
+        { "de": "einfrieren; frieren", "base": ["freeze"], "past": ["froze"], "part": ["frozen"] },
+        { "de": "bekommen; werden", "base": ["get"], "past": ["got"], "part": ["got", "gotten"] },
+        { "de": "aufstehen", "base": ["get up"], "past": ["got up"], "part": ["got up", "gotten up"] },
+        { "de": "geben", "base": ["give"], "past": ["gave"], "part": ["given"] },
+        { "de": "gehen; fahren", "base": ["go"], "past": ["went"], "part": ["gone"] },
+        { "de": "wachsen; anbauen; züchten", "base": ["grow"], "past": ["grew"], "part": ["grown"] },
+        { "de": "rumhängen (mit); sich treffen (mit); sich herumtreiben (mit)", "base": ["hang out"], "past": ["hung out"], "part": ["hung out"] },
+        { "de": "haben; essen", "base": ["have"], "past": ["had"], "part": ["had"] },
+        { "de": "hören", "base": ["hear"], "past": ["heard"], "part": ["heard"] },
+        { "de": "halten; festhalten; tragen", "base": ["hold"], "past": ["held"], "part": ["held"] },
+        { "de": "weh tun; verletzen", "base": ["hurt"], "past": ["hurt"], "part": ["hurt"] },
+        { "de": "behalten; halten; aufbewahren", "base": ["keep"], "past": ["kept"], "part": ["kept"] },
+        { "de": "wissen; kennen", "base": ["know"], "past": ["knew"], "part": ["known"] },
+        { "de": "lernen", "base": ["learn"], "past": ["learnt", "learned"], "part": ["learnt", "learned"] },
+        { "de": "abfahren; verlassen; lassen", "base": ["leave"], "past": ["left"], "part": ["left"] },
+        { "de": "lassen", "base": ["let"], "past": ["let"], "part": ["let"] },
+        { "de": "machen; tun; bilden", "base": ["make"], "past": ["made"], "part": ["made"] },
+        { "de": "bedeuten; meinen", "base": ["mean"], "past": ["meant"], "part": ["meant"] },
+        { "de": "treffen; kennenlernen", "base": ["meet"], "past": ["met"], "part": ["met"] },
+        { "de": "bezahlen", "base": ["pay"], "past": ["paid"], "part": ["paid"] },
+        { "de": "stellen; setzen; legen", "base": ["put"], "past": ["put"], "part": ["put"] },
+        { "de": "lesen", "base": ["read"], "past": ["read"], "part": ["read"] },
+        { "de": "fahren; reiten", "base": ["ride"], "past": ["rode"], "part": ["ridden"] },
+        { "de": "rennen; laufen", "base": ["run"], "past": ["ran"], "part": ["run"] },
+        { "de": "sagen; sprechen", "base": ["say"], "past": ["said"], "part": ["said"] },
+        { "de": "sehen", "base": ["see"], "past": ["saw"], "part": ["seen"] },
+        { "de": "verkaufen", "base": ["sell"], "past": ["sold"], "part": ["sold"] },
+        { "de": "schicken; senden", "base": ["send"], "past": ["sent"], "part": ["sent"] },
+        { "de": "schütteln", "base": ["shake"], "past": ["shook"], "part": ["shaken"] },
+        { "de": "zeigen", "base": ["show"], "past": ["showed"], "part": ["shown", "showed"] },
+        { "de": "singen", "base": ["sing"], "past": ["sang"], "part": ["sung"] },
+        { "de": "sich hinsetzen; sich setzen", "base": ["sit down"], "past": ["sat down"], "part": ["sat down"] },
+        { "de": "schlafen", "base": ["sleep"], "past": ["slept"], "part": ["slept"] },
+        { "de": "riechen", "base": ["smell"], "past": ["smelt", "smelled"], "part": ["smelt", "smelled"] },
+        { "de": "sprechen", "base": ["speak"], "past": ["spoke"], "part": ["spoken"] },
+        { "de": "buchstabieren", "base": ["spell"], "past": ["spelt", "spelled"], "part": ["spelt", "spelled"] },
+        { "de": "(Zeit) verbringen; (Geld) ausgeben", "base": ["spend"], "past": ["spent"], "part": ["spent"] },
+        { "de": "stehen", "base": ["stand"], "past": ["stood"], "part": ["stood"] },
+        { "de": "kleben", "base": ["stick"], "past": ["stuck"], "part": ["stuck"] },
+        { "de": "schwimmen", "base": ["swim"], "past": ["swam"], "part": ["swum"] },
+        { "de": "nehmen; mitnehmen; dauern", "base": ["take"], "past": ["took"], "part": ["taken"] },
+        { "de": "sagen; erzählen", "base": ["tell"], "past": ["told"], "part": ["told"] },
+        { "de": "finden; denken; glauben", "base": ["think"], "past": ["thought"], "part": ["thought"] },
+        { "de": "werfen", "base": ["throw"], "past": ["threw"], "part": ["thrown"] },
+        { "de": "verstehen", "base": ["understand"], "past": ["understood"], "part": ["understood"] },
+        { "de": "aufwachen; wecken", "base": ["wake up"], "past": ["woke up"], "part": ["woken up"] },
+        { "de": "(Kleidung) tragen; anhaben", "base": ["wear"], "past": ["wore"], "part": ["worn"] },
+        { "de": "gewinnen; siegen", "base": ["win"], "past": ["won"], "part": ["won"] },
+        { "de": "schreiben", "base": ["write"], "past": ["wrote"], "part": ["written"] }
+      ]
+    </script>
+  </verb-trainer>
+
+  <noscript>
+    <p class="trainer__noscript">Bitte aktiviere JavaScript, um den interaktiven Trainer zu nutzen. Die Eingabefelder können sonst als einfache Übungsvorlage genutzt werden.</p>
+  </noscript>
+
+  <script type="module" src="./trainer.js"></script>
+</body>
+</html>

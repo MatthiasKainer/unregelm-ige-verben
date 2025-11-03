@@ -1,0 +1,347 @@
+:root {
+  color-scheme: light dark;
+  --green-dark: #022c22;
+  --green-medium: #0f5132;
+  --green-highlight: rgba(255, 255, 255, 0.12);
+  --yellow: #facc15;
+  --text-primary: #f8fafc;
+  --text-muted: rgba(248, 250, 252, 0.7);
+  --surface: rgba(0, 0, 0, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", "Helvetica Neue", Arial, sans-serif;
+  background: linear-gradient(180deg, #064e3b 0%, #022c22 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+verb-trainer {
+  display: block;
+}
+
+.trainer-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.trainer__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.trainer__title {
+  margin: 0;
+  font-size: clamp(1.9rem, 2.5vw + 1rem, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.trainer__modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.trainer__mode {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.1);
+  color: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1.2rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease,
+    border 0.2s ease;
+}
+
+.trainer__mode:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.trainer__mode--active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #1f2937;
+}
+
+.trainer__mode:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.trainer__pitch {
+  position: relative;
+  background: rgba(8, 47, 27, 0.9);
+  border-radius: 28px;
+  padding: 2rem 1.75rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.trainer__pitch::before,
+.trainer__pitch::after {
+  content: "";
+  position: absolute;
+  border: 2px solid rgba(209, 250, 229, 0.55);
+  border-radius: 24px;
+  inset: 1rem;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.trainer__pitch::after {
+  inset: auto 1rem 1rem;
+  top: 50%;
+  height: 2px;
+  border-radius: 0;
+}
+
+.trainer__scoreboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.trainer__stat {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  padding: 0.85rem 1rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.trainer__stat-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.trainer__stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.trainer__prompt {
+  margin-top: 1.5rem;
+  padding: 1.6rem 1.2rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.12);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.trainer__prompt-label {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.trainer__prompt-word {
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.trainer__prompt-help {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.trainer__form--grid,
+.trainer__mc {
+  margin-top: 1.75rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.trainer__form--grid {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.trainer__field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.trainer__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.trainer__label-text {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+.trainer__input {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 0.75rem 0.95rem;
+  font-size: 1.05rem;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1f2937;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.trainer__input:focus {
+  border-color: var(--yellow);
+  box-shadow: 0 0 0 3px rgba(250, 204, 21, 0.35);
+  outline: none;
+}
+
+.trainer__mc {
+  grid-template-columns: 1fr;
+}
+
+.trainer__mc-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.trainer__mc-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.trainer__chip {
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.9);
+  color: #1f2937;
+  font-weight: 600;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.15s ease, background 0.2s ease;
+}
+
+.trainer__chip:hover {
+  transform: translateY(-1px);
+  border-color: var(--yellow);
+}
+
+.trainer__chip--active {
+  background: var(--yellow);
+  border-color: var(--yellow);
+}
+
+.trainer__actions {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.trainer__button {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.14);
+  color: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1.6rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border 0.2s ease;
+}
+
+.trainer__button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.trainer__button--primary {
+  background: var(--yellow);
+  border-color: var(--yellow);
+  color: #1f2937;
+}
+
+.trainer__rules {
+  margin: 1.75rem auto 0;
+  max-width: 560px;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.trainer__note {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.trainer__note strong {
+  color: var(--text-primary);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.trainer__feedback {
+  margin-top: 1.4rem;
+  border-radius: 18px;
+  padding: 1rem 1.4rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.trainer__feedback--ok {
+  background: rgba(34, 197, 94, 0.85);
+  color: #022c22;
+}
+
+.trainer__feedback--bad {
+  background: rgba(220, 38, 38, 0.85);
+  color: #fee2e2;
+}
+
+.trainer__footer {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.78rem;
+  color: rgba(248, 250, 252, 0.65);
+}
+
+.trainer__noscript {
+  margin: 0 auto 2rem;
+  max-width: 38rem;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  background: rgba(220, 38, 38, 0.15);
+  color: #fee2e2;
+  text-align: center;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 640px) {
+  .trainer__pitch {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .trainer__pitch::before {
+    inset: 0.75rem;
+  }
+}
